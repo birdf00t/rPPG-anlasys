@@ -1,0 +1,104 @@
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"      # MMPD 자체 학습 (공식 사전학습 가중치 없음)
+TRAIN:
+  EPOCHS: 30
+  BATCH_SIZE: 4
+  LR: 9e-3
+  MODEL_FILE_NAME: MMPD_MMPD_PhysNet
+  PLOT_LOSSES_AND_LR: True
+  DATA:
+    INFO:
+      LIGHT: [1, 2, 3, 4]  # 1 - LED-Low, 2 - LED-high, 3 - Incandescent, 4 - Nature
+      MOTION: [1, 2, 3, 4] # 1 - Stationary, 2 - Rotation, 3 - Talking, 4 - Walking
+      EXERCISE: [1, 2] # 1 - True, 2 - False
+      SKIN_COLOR: [3, 4, 5, 6] # Fitzpatrick Scale Skin Types - 3, 4, 5, 6
+      GENDER: [1, 2]  # 1 - Male, 2 - Female
+      GLASSER: [1, 2] # 1 - True, 2 - False
+      HAIR_COVER: [1, 2] # 1 - True, 2 - False
+      MAKEUP: [1, 2] # 1 - True, 2 - False
+    FS: 30
+    DATASET: MMPD
+    DO_PREPROCESS: True                   # 처음 한 번만 True, 전처리 캐시 생기면 False 로
+    DATA_FORMAT: NCDHW
+    DATA_PATH: "./dataset/MMPD/30"        # 원본(30fps) 데이터 경로. run_fps_models.py 와 동일 경로
+    CACHED_PATH: "PreprocessedData"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 0.8                               # subject 앞 80% 로 학습
+    PREPROCESS:
+      DATA_TYPE: ['DiffNormalized']         # PhysNet 은 DiffNormalized
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 128                     # 512 의 약수만 지원
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+VALID:
+  DATA:
+    DATASET: MMPD   # USE_LAST_EPOCH=True 라 실제로 쓰이진 않지만, main.py 가 valid 데이터셋 이름 선택 분기에서
+                    # 이 값이 지원 데이터셋명이 아니면(None/빈값 포함) "Unsupported dataset!" 로 죽으므로 채워둠
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'BA']
+  USE_LAST_EPOCH: True                      # valid set 없음 -> 마지막 epoch 체크포인트 사용
+  DATA:
+    INFO:
+      LIGHT: [1, 2, 3, 4]
+      MOTION: [1, 2, 3, 4]
+      EXERCISE: [1, 2]
+      SKIN_COLOR: [3, 4, 5, 6]
+      GENDER: [1, 2]
+      GLASSER: [1, 2]
+      HAIR_COVER: [1, 2]
+      MAKEUP: [1, 2]
+    FS: 30
+    DATASET: MMPD
+    DO_PREPROCESS: True                   # 처음 한 번만 True
+    DATA_FORMAT: NCDHW
+    DATA_PATH: "./dataset/MMPD/30"
+    CACHED_PATH: "PreprocessedData"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.8
+    END: 1.0                               # subject 뒤 20% 로 테스트 (학습에 안 쓴 구간)
+    PREPROCESS:
+      DATA_TYPE: ['DiffNormalized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 128
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: runs/exp
+MODEL:
+  DROP_RATE: 0.2
+  NAME: Physnet
+  PHYSNET:
+    FRAME_NUM: 128
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
