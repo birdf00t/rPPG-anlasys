@@ -11,13 +11,11 @@ rPPG-Toolbox 프로젝트 루트(main.py 가 있는 폴더)에 두고 실행한�
                              (캐시 백업은 하드링크라 용량이 안 듦. 한 (데이터셋,모델)이 끝나면 캐시를 지움)
 
 사용 예:
-    python run_all_models.py --dry-run                     # 설정 파일만 만들고 계획 출력
-    python run_all_models.py --end 0.15                    # 시험용: 데이터셋마다 일부 subject 만으로 전체 흐름 점검
-    python run_all_models.py                               # 전체
-    python run_all_models.py --datasets ubfc --models GREEN PhysNet --fps 30 15
-    python run_all_models.py --summarize                   # 지금까지 결과를 표로 출력
-
-끊겨도 같은 명령어를 다시 실행하면 끝난 작업은 건너뛴다(results/done/). 실패한 작업도 다시 안 하고 싶지 않으면 --retry-failed.
+    uv run python run_all_models.py --dry-run                     # 설정 파일만 만들고 계획 출력
+    uv run python run_all_models.py --end 0.15                    # 시험용: 데이터셋마다 일부 subject 만으로 전체 흐름 점검
+    uv run python run_all_models.py                               # 전체
+    uv run python run_all_models.py --datasets ubfc --models GREEN PhysNet --fps 30 15
+    uv run python run_all_models.py --summarize                   # 지금까지 결과를 표로 출력
 """
 import argparse
 import csv

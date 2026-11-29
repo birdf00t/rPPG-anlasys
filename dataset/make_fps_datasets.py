@@ -10,9 +10,9 @@ UBFC / PURE / MMPD 원본 데이터를 fps별(30/25/20/15/10/5)로 hold 방식 �
 - 이미 끝난 항목은 다시 실행해도 건너뜀(중단 후 재개 가능).
 
 사용 예:
-    python make_fps_datasets.py --root dataset --dataset all --plan          # 개수/예상 용량만 확인
-    python make_fps_datasets.py --root dataset --dataset ubfc --limit 1      # 각 fps당 1개만 시험 변환
-    python make_fps_datasets.py --root dataset --dataset all --workers 4     # 전체 변환
+    uv run python make_fps_datasets.py --root dataset --dataset all --plan          # 개수/예상 용량만 확인
+    uv run python make_fps_datasets.py --root dataset --dataset ubfc --limit 1      # 각 fps당 1개만 시험 변환
+    uv run python make_fps_datasets.py --root dataset --dataset all --workers 4     # 전체 변환
 """
 
 import argparse

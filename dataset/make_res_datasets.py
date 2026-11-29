@@ -20,9 +20,9 @@ fps(프레임 수/길이)는 건드리지 않는다. 정답(ground truth)도 그
 - MMPD: .mat 의 'video'(float32)를 프레임별로 줄여서 다시 저장, 나머지 키(GT_ppg 등)는 그대로.
 
 사용 예:
-    python make_res_datasets.py --root dataset --dataset all --plan          # 개수만 확인
-    python make_res_datasets.py --root dataset --dataset ubfc --limit 1      # 시험 변환
-    python make_res_datasets.py --root dataset --dataset all --workers 4     # 전체 변환
+    uv run python make_res_datasets.py --root dataset --dataset all --plan          # 개수만 확인
+    uv run python make_res_datasets.py --root dataset --dataset ubfc --limit 1      # 시험 변환
+    uv run python make_res_datasets.py --root dataset --dataset all --workers 4     # 전체 변환
 """
 import argparse
 import os
