@@ -1,0 +1,21 @@
+[project]
+name = "rppg-anlasys"
+version = "0.1.0"
+description = "rPPG-Toolbox 기반 MMPD rPPG 모델 사전학습/평가"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "pyyaml>=6.0.4",
+    "scikit-image>=0.26.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "timm>=1.0.31",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "tqdm>=4.70.1",
+    "yacs>=0.1.8",
+]

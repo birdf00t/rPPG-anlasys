@@ -8,6 +8,8 @@ MMPD 데이터 중 0.8로 사전학습 (PhysNet, TS-CAN, PhysFormer, PhysMamba, 
 예:
     python run_mmpd_pretrain.py                      # 5개 모델 전부 순서대로 학습
     python run_mmpd_pretrain.py --dry-run            # 계획만 출력
+사전학습(TRAIN)은 GPU 가 반드시 있어야 해서, 실행 전에 CUDA 사용 가능 여부를 먼저 확인한다.
+
 """
 import argparse
 import json
@@ -17,6 +19,19 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def check_cuda():
+    try:
+        import torch
+    except ImportError:
+        print("[오류] torch 가 설치되어 있지 않습니다. GPU 서버의 학습 환경에서 실행하세요.", file=sys.stderr)
+        sys.exit(1)
+    if not torch.cuda.is_available():
+        print("[오류] CUDA 사용 가능한 GPU 가 없습니다. MMPD 사전학습은 GPU 가 필요합니다.", file=sys.stderr)
+        print("       (테스트만 하려면 config/mmpd/test/*_CPU_TEST.yaml 을 main.py 로 직접 실행하세요)", file=sys.stderr)
+        sys.exit(1)
+    print(f"GPU 확인됨: {torch.cuda.get_device_name(0)} (CUDA {torch.version.cuda})")
 
 # key: --models 에 쓸 짧은 이름 -> config 파일
 CONFIGS = {
@@ -81,6 +96,7 @@ def run_one(model, cfg_rel):
 
 def main():
     args = parse_args()
+    check_cuda()
     todo = MODEL_ORDER
     print("학습 순서:", ", ".join(todo))
     for model in todo:
