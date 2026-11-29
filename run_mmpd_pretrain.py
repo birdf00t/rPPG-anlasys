@@ -6,8 +6,8 @@ MMPD 데이터 중 0.8로 사전학습 (PhysNet, TS-CAN, PhysFormer, PhysMamba, 
 여기서는 이 5개를 순서대로 main.py 로 돌리고 로그/완료 여부만 관리한다.
 
 예:
-    python run_mmpd_pretrain.py                      # 5개 모델 전부 순서대로 학습
-    python run_mmpd_pretrain.py --dry-run            # 계획만 출력
+    uv run python run_mmpd_pretrain.py                      # 5개 모델 전부 순서대로 학습
+    uv run python run_mmpd_pretrain.py --dry-run            # 계획만 출력
 사전학습(TRAIN)은 GPU 가 반드시 있어야 해서, 실행 전에 CUDA 사용 가능 여부를 먼저 확인한다.
 
 """

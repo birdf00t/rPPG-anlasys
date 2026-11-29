@@ -10,10 +10,10 @@ run_all_models.py 의 실행/재시도/결과기록 코드를 그대로 가져�
 - MMPD 는 원본(240x320)보다 큰 단계(640x480, 480x360)가 없어서 4단계(320x240 ~ 40x30)만 돈다.
 - 해상도마다 전처리를 새로 하므로 시간이 걸린다(얼굴 검출이 실패하면 그 영상이 빠지고 n_items 가 줄어듦 -> 요약에서 점검).
 
-    python run_res_models.py --dry-run                              # 설정 파일만 생성
-    python run_res_models.py --datasets pure --models PhysNet --levels 320x240 160x120   # 일부만
-    python run_res_models.py                                        # 전부
-    python run_res_models.py --summarize                            # 표로 보기
+    uv run python run_res_models.py --dry-run                              # 설정 파일만 생성
+    uv run python run_res_models.py --datasets pure --models PhysNet --levels 320x240 160x120   # 일부만
+    uv run python run_res_models.py                                        # 전부
+    uv run python run_res_models.py --summarize                            # 표로 보기
 """
 import argparse
 import csv
