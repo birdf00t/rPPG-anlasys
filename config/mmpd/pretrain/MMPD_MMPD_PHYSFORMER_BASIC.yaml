@@ -20,7 +20,7 @@ TRAIN:
     DATASET: MMPD
     DO_PREPROCESS: True
     DATA_FORMAT: NCDHW
-    DATA_PATH: "./dataset/MMPD/30"
+    DATA_PATH: "./dataset/original/MMPD"
     CACHED_PATH: "PreprocessedData"
     EXP_DATA_NAME: ""
     BEGIN: 0.0
