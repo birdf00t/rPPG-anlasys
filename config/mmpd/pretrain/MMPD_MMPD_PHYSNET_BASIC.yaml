@@ -20,7 +20,7 @@ TRAIN:
     DATASET: MMPD
     DO_PREPROCESS: True                   # 처음 한 번만 True, 전처리 캐시 생기면 False 로
     DATA_FORMAT: NCDHW
-    DATA_PATH: "./dataset/MMPD/30"        # 원본(30fps) 데이터 경로. run_fps_models.py 와 동일 경로
+    DATA_PATH: "./dataset/original/MMPD"        # 원본(30fps) 데이터 경로 (subject* 폴더가 바로 이 아래에 있어야 함)
     CACHED_PATH: "PreprocessedData"
     EXP_DATA_NAME: ""
     BEGIN: 0.0
@@ -64,7 +64,7 @@ TEST:
     DATASET: MMPD
     DO_PREPROCESS: True                   # 처음 한 번만 True
     DATA_FORMAT: NCDHW
-    DATA_PATH: "./dataset/MMPD/30"
+    DATA_PATH: "./dataset/original/MMPD"
     CACHED_PATH: "PreprocessedData"
     EXP_DATA_NAME: ""
     BEGIN: 0.8
