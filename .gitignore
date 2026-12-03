@@ -2,3 +2,6 @@ __pycache__/
 *.log
 *.mat
 .DS_Store
+dataset/original/MMPD
+dataset/original/PURE
+dataset/original/UBFC_DATASET
